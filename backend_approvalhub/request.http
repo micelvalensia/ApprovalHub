@@ -1,0 +1,102 @@
+POST http://localhost:9300/auth/register
+Content-Type: application/json
+
+{
+  "username": "miceldoang",
+  "email": "micel@gmail.com",
+  "password": "P@nasonic22",
+  "dept_id": 1,
+  "role": "APPROVER"
+}
+
+###
+POST http://localhost:9300/auth/login
+Content-Type: application/json
+
+{
+  "email": "miceldoang@gmail.com",
+  "password": "P@nasonic22"
+}
+
+###
+# Refresh Token - Cookie akan otomatis dikirim dari response login
+POST http://localhost:9300/auth/refresh-token
+Content-Type: application/json
+
+###
+# Logout - Hapus refresh token dari database dan cookie
+POST http://localhost:9300/auth/logout
+Content-Type: application/json
+
+###
+# Protected Route - Get Profile (butuh access token)
+GET http://localhost:9300/user/profile
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+# Protected Route - Admin Only
+GET http://localhost:9300/user/admin-only
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+# Protected Route - Approver & Admin
+GET http://localhost:9300/user/approver-admin
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+DELETE http://localhost:9300/departments/4
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+
+###
+# Create Department
+POST http://localhost:9300/departments
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+Content-Type: application/json
+
+{
+  "name": "Information Technology",
+  "code": "IT",
+  "description": "Handles all technology infrastructure and software development"
+}
+
+###
+# Update Department - Full Update
+PUT http://localhost:9300/departments/1
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+Content-Type: application/json
+
+{
+  "name": "Information Technology Department",
+  "code": "IT",
+  "description": "Updated description for IT department"
+}
+
+###
+# Update Department - Partial Update (only name)
+PUT http://localhost:9300/departments/1
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+Content-Type: application/json
+
+{
+  "name": "IT Department"
+}
+
+###
+# Update Department - Partial Update (only description)
+PUT http://localhost:9300/departments/1
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY7MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+Content-Type: application/json
+
+{
+  "description": "New description only"
+}
+
+###
+# Get All Departments
+GET http://localhost:9300/departments
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4
+
+###
+# Delete Department - Test (ganti ID sesuai kebutuhan)
+DELETE http://localhost:9300/departments/5
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJtaWNlbCIsImVtYWlsIjoibWljZWxkb2FuZ0BnbWFpbC5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjY3MTI3NDYsImV4cCI6MTc2NjcxMzY0Nn0.u2Uy9-xb_ZWS4NDUCVTyBSkaQea0b8H_LbfgkZtuDD4

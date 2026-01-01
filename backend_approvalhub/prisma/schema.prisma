@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id    Int    @id @default(autoincrement())
+  nama  String
+  description  String?
+  code  String
+  users User[]
+
+  @@map("departments")
+}
+
+model User {
+  id            Int                @id @default(autoincrement())
+  username      String             @unique
+  email         String             @unique
+  password      String
+  dept_id       Int
+  role          Role               @default(REQUESTER)
+  created_at    DateTime           @default(now())
+  updated_at    DateTime           @updatedAt
+  dept          Department         @relation(fields: [dept_id], references: [id])
+  refreshTokens RefreshToken[]
+  approvalSteps ApprovalFlowStep[]
+
+  @@map("users")
+}
+
+model ApprovalFlows {
+  id          Int                @id @default(autoincrement())
+  name        String             @unique
+  description String?
+  isActive    Boolean            @default(false)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  steps       ApprovalFlowStep[]
+
+  @@map("approvalflows")
+}
+
+model ApprovalFlowStep {
+  id           Int           @id @default(autoincrement())
+  flowId       Int
+  stepOrder    Int
+  stepName     String
+  approverType ApproverType
+  approverId   Int?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  flow         ApprovalFlows @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  approver     User?         @relation(fields: [approverId], references: [id])
+
+  @@map("approvalflowsteps")
+}
+
+enum ApproverType {
+  ROLE
+  USER
+  DEPARTMENT
+}
+
+model ApiRequest {
+  id            Int                  @id @default(autoincrement())
+  title         String
+  description   String?
+  type          String
+  status        String               @default("DRAFT")
+  amount        BigInt?
+  source        String               @default("INTERNAL") 
+  code          String
+  externalRefId String?              // ID dari sistem eksternal (BP)
+  isEditable    Boolean              @default(true)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  attachments   RequestAttachment[]
+
+  @@map("api_requests")
+}
+
+model RequestAttachment {
+  id         Int        @id @default(autoincrement())
+  requestId  Int
+  request    ApiRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  fileName   String     // nama asli: "invoice.pdf"
+  filePath   String     // path storage: "/uploads/2024/01/abc123.pdf"
+  fileSize   Int        // ukuran dalam bytes
+  mimeType   String     // "application/pdf", "image/png"
+  uploadedAt DateTime   @default(now())
+
+  @@index([requestId])
+  @@map("request_attachments")
+}
+
+
+
+model RefreshToken {
+  id         Int      @id @default(autoincrement())
+  token      String   @unique
+  user_id    Int
+  expires_at DateTime
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+enum Role {
+  ADMIN
+  APPROVER
+  REQUESTER
+}
